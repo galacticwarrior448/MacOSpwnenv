@@ -1,0 +1,14 @@
+version: '3'
+services:
+  pwn:
+    build: .
+    platform: linux/amd64
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp:unconfined
+    volumes:
+      - .:/root/pwn
+    container_name: pwn_env
+    stdin_open: true
+    tty: true
